@@ -6,13 +6,18 @@ estimation (GAE).
 
 ## Install and test
 
-The checked profile is Linux ARM64 on CPU, with Python 3.10.19 and uv 0.13.9.
+RLCore v0.1.1 supports Python 3.10, 3.11 and 3.12. The verified profile is
+Linux ARM64 on CPU with uv 0.13.9. Use Python 3.12 for new development.
 
 ```sh
-uv sync --locked
-uv run --locked pytest -q
-uv build --wheel
+uv sync --locked --python 3.12.16
+uv run --locked --python 3.12.16 pytest -q
+uv build --wheel --python 3.12.16
 ```
+
+The repository's default interpreter remains 3.10.19 for the historical
+CPU profile. See the [v0.1.1 compatibility record](docs/v0.1.1-compatibility.md)
+for installed-wheel verification across all three Python versions.
 
 The uv lock selects the PyTorch 2.9.1 CPU build for this profile. NumPy and
 PyTorch are the runtime dependencies. PyTorch's wheel requires NetworkX
